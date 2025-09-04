@@ -1,0 +1,89 @@
+#deleteForm {
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    padding: 2rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.05);
+
+    height: calc(100vh - 12rem);
+    min-height: 20rem;
+
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    justify-content: center;
+}
+
+#deleteForm > .guide-text {
+    font-size: 1.125rem;
+    font-weight: 500;
+    color: var(--color-text);
+}
+
+#deleteForm > .guide-text:not(:first-of-type) {
+    margin-top: 0.6875rem;
+}
+
+
+#deleteForm > .line {
+    height: 0.25rem;
+    border-radius: 0.125rem;
+
+    width: 30rem;
+    background-color: var(--color-header);
+}
+
+#deleteForm > .input-pair {
+    margin-top: 0.8125rem;
+    position: relative;
+
+    align-items: center;
+    display: flex;
+    flex-direction: row;
+    gap: 0.25rem;
+    justify-content: flex-start;
+
+    width: 24rem;
+}
+
+#deleteForm > .input-pair > .label {
+    font-size: 0.9375rem;
+    width: 5rem;
+}
+
+#deleteForm > .input-pair > input {
+    width: 100%;
+    padding: 0.625rem 0.75rem;
+    font-size: 0.875rem;
+}
+
+#deleteForm > .input-pair > .warning {
+    position: absolute;
+    top: -1.25rem;
+    right: 0.125rem;
+
+    color: #dc0d0d;
+    font-weight: 500;
+
+    display: none;
+}
+
+#deleteForm > .input-pair > .warning.-visible {
+    display: block;
+}
+
+#deleteForm > .button-container {
+    align-items: stretch;
+    display: flex;
+    flex-direction: row;
+    gap: 0.25rem;
+    justify-content: flex-end;
+    width: 28rem;
+
+    margin-top: 1.25rem;
+}
+
+#deleteForm > .button-container > .-object-button {
+    padding: 0.25rem 1rem;
+}

@@ -1,0 +1,114 @@
+#loginForm {
+    top: 50%;
+    left: 50%;
+    width: 70rem;
+    min-width: 50rem;
+    height: 36.25rem;
+    border-radius: 0.375rem;
+    box-sizing: border-box;
+    box-shadow: 0 0 2rem rgba(131, 131, 131, 0.3), 0 1rem 0.75rem rgba(83, 83, 83, 0.22);
+    position: fixed;
+    transform: translate(-50%, -50%);
+    overflow: hidden;
+
+    align-items: stretch;
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+
+    background-color: var(--color-active);
+}
+
+#loginForm > .loginImage {
+    width: 60%;
+    height: 100%;
+}
+
+#loginForm > .loginImage > .image {
+    width: 100%;
+    height: 100%;
+    /*object-fit: contain;*/
+    /*align-self: center;*/
+}
+
+#loginForm > .loginContent {
+    padding: 0 4rem;
+    flex-grow: 1;
+    flex-shrink: 1;
+
+    align-items: flex-start;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    justify-content: center;
+
+    background-color: var(--color-bg);
+}
+
+#loginForm > .loginContent > .title {
+    font-size: 3rem;
+    font-weight: 500;
+    margin-bottom: 1rem;
+}
+
+#loginForm > .loginContent > .label {
+    width: 100%;
+
+    align-items: flex-start;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    justify-content: flex-start;
+}
+
+#loginForm > .loginContent > .label > .subTitle {
+    font-size: 1rem;
+    font-weight: 300;
+}
+
+#loginForm > .loginContent > .label > .input {
+    width: 100%;
+
+    height: 2.25rem;
+}
+
+#loginForm > .loginContent > .support-container {
+    width: 100%;
+
+    align-items: stretch;
+    display: flex;
+    flex-direction: row;
+    gap: 0.8125rem;
+    justify-content: flex-end;
+}
+
+#loginForm > .loginContent > .support-container > .link {
+    position: relative;
+    font-size: 0.75rem;
+    font-weight: 300;
+}
+
+#loginForm > .loginContent > .support-container > .link:not(:first-child):before {
+    position: absolute;
+    top: 50%;
+    left: -0.4175rem;
+    transform: translateY(-50%);
+
+    content: '';
+    width: 0.0625rem;
+    height: 80%;
+    background-color: #333333;
+
+    pointer-events: none;
+}
+
+#loginForm > .loginContent > .button-container {
+    width: 100%;
+}
+
+#loginForm > .loginContent > .button-container > .-object-button {
+    width: 100%;
+    height: 2.25rem;
+    padding: 0 1rem;
+    text-align: center;
+}

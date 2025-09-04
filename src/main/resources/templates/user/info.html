@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>EMS - 마이페이지</title>
+    <link href="/assets/styles/common.css" rel="stylesheet">
+    <link href="/user/assets/styles/info.css" rel="stylesheet">
+    <link rel="icon" href="/assets/images/fav-logo.png">
+</head>
+<body>
+
+<header id="header">
+    <div class="container header-content">
+        <span class="logo">
+            <img class="logo-img" src="/assets/images/logo.png" alt="ems-logo">
+            <span class="logo-text">EMS</span>
+        </span>
+        <nav class="user-nav">
+            <span class="username" th:text="${session.signedUser.getName()} + '님'"></span>
+            <a href="/user/logout" class="logout-btn">로그아웃</a>
+        </nav>
+    </div>
+</header>
+
+<div id="content-wrapper">
+    <aside id="sidebar">
+        <nav class="sidebar-nav">
+            <ul>
+                <li><a href="/user/info" class="active">마이페이지</a></li>
+                <li><a href="/exercise/register">운동 일지 등록</a></li>
+                <li><a href="/exercise/log">운동 일지 조회</a></li>
+                <li><a href="/meal/info">식단 일지</a></li>
+                <li><a href="/inbody/info">인바디 일지</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main id="main-content">
+        <section class="page-header">
+            <h1>마이페이지</h1>
+            <p>회원정보 및 간략한 통계를 확인해보세요.</p>
+        </section>
+        <div class="content-area">
+            <div class="button-container">
+                <a class="-object-button --color-gray" href="/user/delete">회원 탈퇴</a>
+                <a class="-object-button --color-blue" href="/user/edit">회원수정</a>
+            </div>
+
+            <div class="box">
+                <span class="title">일지 등록 횟수</span>
+                <div class="log-count-wrapper">
+                    <div class="log-count">
+                        <span class="type">운동 일지</span>
+                        <div class="line-row"></div>
+                        <span class="count" th:text="${logCounts.getExerciseCount()}"></span>
+                    </div>
+                    <div class="line"></div>
+                    <div class="log-count">
+                        <span class="type">식단 일지</span>
+                        <div class="line-row"></div>
+                        <span class="count" th:text="${logCounts.getMealCount()}"></span>
+                    </div>
+                    <div class="line"></div>
+                    <div class="log-count">
+                        <span class="type">인바디 일지</span>
+                        <div class="line-row"></div>
+                        <span class="count" th:text="${logCounts.getInbodyCount()}"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="box">
+                <span class="title">최근 입력 운동 일지</span>
+                <div class="log-count-wrapper" th:if="${recentExerciseLog != null}">
+                    <div class="log-count">
+                        <span class="type">입력 일자</span>
+                        <div class="line-row"></div>
+                        <span class="count" th:text="${#temporals.format(recentExerciseLog.getCreatedAt(), 'yyyy-MM-dd')}"></span>
+                    </div>
+                    <div class="line"></div>
+                    <div class="log-count">
+                        <span class="type">운동 종류</span>
+                        <div class="line-row"></div>
+                        <span class="count" th:text="${recentExerciseLog.getExerciseType()}"></span>
+                    </div>
+                    <div class="line"></div>
+                    <div class="log-count">
+                        <span class="type">운동 이름</span>
+                        <div class="line-row"></div>
+                        <span class="count" th:text="${recentExerciseLog.getExerciseName()}"></span>
+                    </div>
+                    <div class="line"></div>
+                    <div class="log-count">
+                        <span class="type">운동 시간</span>
+                        <div class="line-row"></div>
+                        <span class="count" th:text="${recentExerciseLog.getExerciseTime()+ '분'}"></span>
+                    </div>
+                </div>
+                <div class="no-data" th:if="${recentExerciseLog == null}">
+                    <span class="guide-text">입력한 기록 일지가 없습니다.</span>
+                </div>
+            </div>
+
+            <div class="box">
+                <span class="title">최근 입력 식단 일지</span>
+                <div class="log-count-wrapper" th:if="${recentMealLog != null}">
+                    <div class="log-count">
+                        <span class="type">입력 일자</span>
+                        <div class="line-row"></div>
+                        <span class="count" th:text="${#temporals.format(recentMealLog.getCreatedAt(), 'yyyy-MM-dd')}"></span>
+                    </div>
+                    <div class="line"></div>
+                    <div class="log-count">
+                        <span class="type">식단 구분</span>
+                        <div class="line-row"></div>
+                        <span class="count" th:text="${recentMealLog.getMealType()}"></span>
+                    </div>
+                    <div class="line"></div>
+                    <div class="log-count">
+                        <span class="type">식사 일자</span>
+                        <div class="line-row"></div>
+                        <span class="count" th:text="${recentMealLog.getMealAt()}"></span>
+                    </div>
+                    <div class="line"></div>
+                    <div class="log-count">
+                        <span class="type">식사</span>
+                        <div class="line-row"></div>
+                        <span class="count" th:text="${recentMealLog.getMealInput()}"></span>
+                    </div>
+                    <div class="line"></div>
+                    <div class="log-count">
+                        <span class="type">칼로리</span>
+                        <div class="line-row"></div>
+                        <span class="count" th:text="${recentMealLog.getKcal()}"></span>
+                    </div>
+                </div>
+                <div class="no-data" th:if="${recentMealLog == null}">
+                    <span class="guide-text">입력한 기록 일지가 없습니다.</span>
+                </div>
+            </div>
+
+            <div class="box">
+                <span class="title">최근 입력 인바디 일지</span>
+                <div class="log-count-wrapper" th:if="${recentInbodyLog != null}">
+                    <div class="log-count">
+                        <span class="type">입력 일자</span>
+                        <div class="line-row"></div>
+                        <span class="count" th:text="${#temporals.format(recentInbodyLog.getCreatedAt(), 'yyyy-MM-dd')}"></span>
+                    </div>
+                    <div class="line"></div>
+                    <div class="log-count">
+                        <span class="type">신장</span>
+                        <div class="line-row"></div>
+                        <span class="count" th:text="${recentInbodyLog.getHeight()+ 'cm'}"></span>
+                    </div>
+                    <div class="line"></div>
+                    <div class="log-count">
+                        <span class="type">체중</span>
+                        <div class="line-row"></div>
+                        <span class="count" th:text="${recentInbodyLog.getWeight()+'kg'}"></span>
+                    </div>
+                    <div class="line"></div>
+                    <div class="log-count">
+                        <span class="type">골격근량</span>
+                        <div class="line-row"></div>
+                        <span class="count" th:text="${recentInbodyLog.getSkeletalMuscleMass()+'kg'}"></span>
+                    </div>
+                    <div class="line"></div>
+                    <div class="log-count">
+                        <span class="type">체지방량</span>
+                        <div class="line-row"></div>
+                        <span class="count" th:text="${recentInbodyLog.getBodyFatMass()+'kg'}"></span>
+                    </div>
+                </div>
+                <div class="no-data" th:if="${recentInbodyLog == null}">
+                    <span class="guide-text">입력한 기록 일지가 없습니다.</span>
+                </div>
+            </div>
+        </div>
+
+    </main>
+</div>
+</body>
+</html>

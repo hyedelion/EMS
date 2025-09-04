@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>EMS - 계정 찾기</title>
+    <link href="/assets/styles/common.css" rel="stylesheet">
+    <link href="/user/assets/styles/recover.css" rel="stylesheet">
+    <link rel="icon" href="/assets/images/fav-logo.png">
+    <script src="/assets/scripts/common.js"></script>
+    <script defer src="/assets/scripts/dialog.js"></script>
+    <script defer src="/user/assets/scripts/recover.js"></script>
+</head>
+<body>
+
+<header id="header">
+    <div class="container header-content">
+        <span class="logo">
+            <img class="logo-img" src="/assets/images/logo.png" alt="ems-logo">
+            <span class="logo-text">EMS</span>
+        </span>
+        <nav class="user-nav">
+            <a href="/user/login" class="logout-btn">로그인</a>
+        </nav>
+    </div>
+</header>
+
+<form novalidate id="recoverForm">
+    <h1 class="title">계정 찾기</h1>
+
+    <div class="type-container">
+        <label class="type">
+            <input name="type" type="radio" value="id">
+            <span class="title">아이디 찾기</span>
+            <span class="description">
+                회원가입시 사용한 이름, 생년월일, 전화번호로 아이디를 찾을 수 있습니다.
+            </span>
+        </label>
+        <label class="type">
+            <input name="type" type="radio" value="password">
+            <span class="title">비밀번호 재설정</span>
+            <span class="description">
+                회원가입시 사용한 ID, 이름, 생년월일, 전화번호로 비밀번호를 재설정 할 수 있습니다.
+            </span>
+        </label>
+    </div>
+
+    <div class="message">계정 찾기 유형을 선택해 주세요.</div>
+
+    <div class="input-recover id">
+        <div class="input-pair">
+            <label class="label" for="idRecoverName">이름</label>
+            <input required autocomplete="off" id="idRecoverName" maxlength="10" minlength="2" name="idRecoverName" spellcheck="false" type="text" placeholder="2~10자리의 한글을 입력해 주세요.">
+            <span class="warning"></span>
+        </div>
+
+        <div class="input-pair">
+            <label class="label" for="idRecoverBirth">생년월일</label>
+            <input autocomplete="off" id="idRecoverBirth" name="idRecoverBirth" type="date">
+            <span class="warning"></span>
+        </div>
+
+        <div class="input-pair">
+            <label class="label" for="idRecoverTel">전화번호</label>
+            <input required autocomplete="off" class="input-area" id="idRecoverTel" maxlength="13" minlength="12" name="idRecoverTel" spellcheck="false" type="text" placeholder="ex) 010-0000-0000">
+            <span class="warning"></span>
+        </div>
+    </div>
+
+    <div class="input-recover password">
+        <div class="input-pair">
+            <label class="label" for="passwordRecoverId">ID</label>
+            <input required autocomplete="off" id="passwordRecoverId" maxlength="20" minlength="6" name="passwordRecoverId" spellcheck="false" type="text" placeholder="6~20자리의 영문,숫자 조합을 입력해 주세요.">
+            <span class="warning"></span>
+        </div>
+
+        <div class="input-pair">
+            <label class="label" for="passwordRecoverName">이름</label>
+            <input required autocomplete="off" id="passwordRecoverName" maxlength="10" minlength="2" name="passwordRecoverName" spellcheck="false" type="text" placeholder="2~10자리의 한글을 입력해 주세요.">
+            <span class="warning"></span>
+        </div>
+
+        <div class="input-pair">
+            <label class="label" for="passwordRecoverBirth">생년월일</label>
+            <input autocomplete="off" id="passwordRecoverBirth" name="passwordRecoverBirth" type="date">
+            <span class="warning"></span>
+        </div>
+
+        <div class="input-pair">
+            <label class="label" for="passwordRecoverTel">전화번호</label>
+            <input required autocomplete="off" class="input-area" id="passwordRecoverTel" maxlength="13" minlength="12" name="passwordRecoverTel" spellcheck="false" type="text" placeholder="ex) 010-0000-0000">
+            <span class="warning"></span>
+        </div>
+
+        <div class="line"></div>
+
+        <div class="input-pair">
+            <label class="label" for="passwordRecoverPassword">비밀번호</label>
+            <input required autocomplete="off" id="passwordRecoverPassword" maxlength="20" minlength="8" name="passwordRecoverPassword" spellcheck="false" type="password" placeholder="8~20자리의 영문,숫자,특수문자 조합을 입력해 주세요.">
+            <span class="warning"></span>
+        </div>
+
+        <div class="input-pair">
+            <label class="label" for="passwordRecoverPasswordCheck">비밀번호 재확인</label>
+            <input required autocomplete="off" id="passwordRecoverPasswordCheck" maxlength="20" minlength="8" name="passwordRecoverPasswordCheck" spellcheck="false" type="password" placeholder="비밀번호를 한번 더 입력해 주세요.">
+            <span class="warning"></span>
+        </div>
+    </div>
+
+    <div class="-stretch" role="none"></div>
+
+    <div class="button-container">
+        <a class="-object-button --color-gray" href="/user/login">돌아가기</a>
+        <button class="-object-button --color-blue" type="submit">찾기</button>
+    </div>
+</form>
+</body>
+</html>

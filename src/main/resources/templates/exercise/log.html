@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EMS - 운동 일지 조회</title>
+    <link rel="stylesheet" href="/assets/styles/common.css" />
+    <link rel="stylesheet" href="/exercise/assets/styles/exercise-log.css" />
+    <link rel="stylesheet" href="/exercise/assets/styles/exercise-edit.css">
+    <link rel="icon" href="/assets/images/fav-logo.png">
+    <script src="/assets/scripts/common.js"></script>
+    <script defer src="/assets/scripts/dialog.js"></script>
+    <script defer src="/exercise/assets/scripts/list.js"></script>
+    <script defer src="/exercise/assets/scripts/modify.js"></script>
+    <script defer src="/exercise/assets/scripts/delete.js"></script>
+</head>
+<body>
+<div class="-object-dialog"></div>
+<header id="header">
+    <div class="container header-content">
+        <span class="logo">
+            <img class="logo-img" src="/assets/images/logo.png" alt="ems-logo">
+            <span class="logo-text">EMS</span>
+        </span>
+        <nav class="user-nav">
+            <span class="username" th:text="${session.signedUser.getName()} + '님'"></span>
+            <a href="/user/logout" class="logout-btn">로그아웃</a>
+        </nav>
+    </div>
+</header>
+
+<div id="content-wrapper">
+    <aside id="sidebar">
+        <nav class="sidebar-nav">
+            <ul>
+                <li><a href="/user/info">마이페이지</a></li>
+                <li><a href="/exercise/register">운동 일지 등록</a></li>
+                <li><a href="/exercise/log" class="active">운동 일지 조회</a></li>
+                <li><a href="/meal/info">식단 일지</a></li>
+                <li><a href="/inbody/info">인바디 일지</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main id="main-content">
+        <section class="page-header">
+            <h1>운동 일지 조회</h1>
+            <p>운동 기록을 조건별로 조회하거나 전체 목록을 확인하세요.</p>
+        </section>
+        <div class="content-area">
+            <section class="filter-section">
+                <form novalidate id="filterForm" class="filter-form">
+                    <div class="form-group">
+                        <label for="filterStartDate">시작일</label>
+                        <input type="date" id="filterStartDate" name="startDate" />
+                    </div>
+                    <div class="form-group">
+                        <label for="filterEndDate">종료일</label>
+                        <input type="date" id="filterEndDate" name="endDate" />
+                    </div>
+                    <div class="form-group">
+                        <label for="filterRange">조회 기간</label>
+                        <select id="filterRange" name="range">
+                            <option value="">직접 선택</option>
+                            <option value="week">최근 일주일</option>
+                            <option value="month">최근 한 달</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="filterType">운동 종류</label>
+                        <select id="filterType" name="type">
+                            <option value="">전체</option>
+                            <option value="cardio">유산소</option>
+                            <option value="ball">구기종목</option>
+                            <option value="fit">웨이트 트레이닝</option>
+                            <option value="etc">기타</option>
+                        </select>
+                    </div>
+                    <div class="button-group">
+                        <button type="submit" class="-object-button --color-blue">조회</button>
+                        <button type="reset" class="-object-button --color-gray">초기화</button>
+                    </div>
+                </form>
+
+
+            </section>
+
+            <section class="table-section" id="tableSection">
+                <h2>조회 결과</h2>
+                <table class="exercise-table">
+                    <colgroup>
+                        <col style="width: auto">
+                        <col style="width: auto">
+                        <col style="width: auto">
+                        <col style="width: auto">
+                        <col style="width: auto">
+                        <col style="width: auto">
+                        <col style="width: 10%;">
+                    </colgroup>
+                    <thead>
+
+                    <tr>
+                        <th>날짜</th>
+                        <th>운동 종류</th>
+                        <th>운동 이름</th>
+                        <th>운동 시간</th>
+                        <th>운동 상세</th>
+                        <th>메모</th>
+                        <th>관리</th>
+                    </tr>
+                    </thead>
+                    <tbody id="exerciseTableBody"></tbody>
+                </table>
+            </section>
+        </div>
+    </main>
+</div>
+</body>
+</html>

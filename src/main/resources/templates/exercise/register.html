@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EMS - 운동 일지 등록</title>
+    <link rel="stylesheet" href="/assets/styles/common.css" />
+    <link rel="stylesheet" href="/exercise/assets/styles/exercise_register.css" />
+    <link rel="icon" href="/assets/images/fav-logo.png">
+    <script src="/assets/scripts/common.js"></script>
+    <script defer src="/assets/scripts/dialog.js"></script>
+    <script defer src="/exercise/assets/scripts/register.js"></script>
+    <script defer src="/exercise/assets/scripts/preview.js"></script>
+</head>
+<body>
+<div class="--dialog"></div>
+<header id="header">
+    <div class="container header-content">
+        <span class="logo">
+            <img class="logo-img" src="/assets/images/logo.png" alt="ems-logo">
+            <span class="logo-text">EMS</span>
+        </span>
+        <nav class="user-nav">
+            <span class="username" th:text="${session.signedUser.getName()} + '님'"></span>
+            <a href="/user/logout" class="logout-btn">로그아웃</a>
+        </nav>
+    </div>
+</header>
+
+<div id="content-wrapper">
+    <aside id="sidebar">
+        <nav class="sidebar-nav">
+            <ul>
+                <li><a href="/user/info">마이페이지</a></li>
+                <li><a href="/exercise/register" class="active">운동 일지 등록</a></li>
+                <li><a href="/exercise/log">운동 일지 조회</a></li>
+                <li><a href="/meal/info">식단 일지</a></li>
+                <li><a href="/inbody/info">인바디 일지</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main id="main-content">
+        <section class="page-header">
+            <h1>운동 일지 등록</h1>
+            <p>운동 기록을 입력하고 관리해보세요.</p>
+        </section>
+
+        <div class="content-area">
+            <form id="exerciseForm" class="input-form exercise-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="date">날짜</label>
+                        <input type="datetime-local" id="date" name="exerciseAt" required />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="type">운동 종류</label>
+                        <select id="type" name="exerciseType" required>
+                            <option value="">-- 선택하세요 --</option>
+                            <option th:each="t : ${types}" th:value="${t.type}" th:text="${t.displayText}"></option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="exerciseName">운동 이름</label>
+                        <input type="text" id="exerciseName" name="exerciseName" placeholder="예: 러닝, 풋살 등" required />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="exerciseTime">운동 시간 (분)</label>
+                        <input type="number" id="exerciseTime" name="exerciseTime" min="1" max="300" placeholder="예: 60" required />
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="detail">운동 상세</label>
+                        <textarea id="detail" name="detail" rows="3" placeholder="예: 벤치프레스 3세트 10회 50kg / 러닝 5km 30분 등"></textarea>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="memo">메모</label>
+                        <textarea id="memo" name="memo" rows="3" placeholder="운동 중 느낀 점 등"></textarea>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="-object-button --color-blue">기록 저장</button>
+                    <button type="reset" class="-object-button --color-gray">초기화</button>
+                </div>
+            </form>
+
+            <section class="preview-section">
+                <h2>미리보기</h2>
+                <div class="preview-box">
+                    <p><strong>날짜:</strong> <span id="preview-date">-</span></p>
+                    <p><strong>운동 종류:</strong> <span id="preview-type">-</span></p>
+                    <p><strong>운동 이름:</strong> <span id="preview-name">-</span></p>
+                    <p><strong>운동 시간:</strong> <span id="preview-time">-</span></p>
+                    <p><strong>운동 상세:</strong> <span id="preview-detail">-</span></p>
+                    <p><strong>메모:</strong> <span id="preview-memo">-</span></p>
+                </div>
+            </section>
+        </div>
+    </main>
+</div>
+</body>
+</html>

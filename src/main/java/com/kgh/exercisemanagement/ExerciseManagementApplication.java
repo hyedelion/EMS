@@ -1,0 +1,13 @@
+package com.kgh.exercisemanagement;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class ExerciseManagementApplication {
+
+    public static void main(String[] args) {
+        SpringApplication.run(ExerciseManagementApplication.class, args);
+    }
+
+}

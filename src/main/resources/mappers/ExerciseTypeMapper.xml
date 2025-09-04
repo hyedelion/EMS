@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.kgh.exercisemanagement.mappers.ExerciseTypeMapper" >
+    <select id="selectAll" resultType="com.kgh.exercisemanagement.entities.ExerciseTypeEntity">
+        SELECT `type` AS `type`, `display_text` AS `displayText`, `type_order` AS `typeOrder`
+        FROM `ex_management`.`exercise_types`
+        ORDER BY `type_order` ASC
+    </select>
+    <select id="selectByType" resultType="com.kgh.exercisemanagement.entities.ExerciseTypeEntity">
+        SELECT `type` AS `type`, `display_text` AS `displayText`, `type_order` AS `typeOrder`
+        FROM `ex_management`.`exercise_types`
+        WHERE `type` = #{type}
+    </select>
+</mapper>

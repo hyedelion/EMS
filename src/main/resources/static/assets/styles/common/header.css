@@ -1,0 +1,60 @@
+:root {
+    --color-bg: #fafcfe;
+    --color-header: #176b87;
+    --color-border: #e0e2e4;
+    --color-active: #86b6f6;
+    --color-hover: #b4d4ff;
+    --color-text: #474747;
+    --color-white: #ffffff;
+    --color-light: #f0f2f4;
+}
+
+#header {
+    background-color: var(--color-header);
+    color: var(--color-white);
+    padding: 1rem 2rem;
+
+    min-width: 88.25rem;
+}
+
+#header > .header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0 auto;
+}
+
+#header > .header-content > .logo {
+    /*font-size: 1.5rem;*/
+    /*font-weight: bold;*/
+
+    align-items: center;
+    display: flex;
+    flex-direction: row;
+    gap: 0.125rem;
+
+    height: 2rem;
+}
+
+#header > .header-content > .logo > .logo-img {
+    height: 100%;
+}
+
+#header > .header-content > .logo > .logo-text {
+    font-size: 1.5rem;
+    font-weight: bold;
+
+}
+
+
+#header > .header-content > .user-nav {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+#header > .header-content > .logout-btn {
+    color: var(--color-white);
+    text-decoration: none;
+    font-weight: 500;
+}

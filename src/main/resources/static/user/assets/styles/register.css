@@ -1,0 +1,134 @@
+#registerForm {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 70rem;
+    min-width: 50rem;
+    padding: 2rem 10rem;
+
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+
+    background-color: var(--color-bg);
+    box-shadow: 0 15px 32px rgba(131, 131, 131, 0.3), 0 15px 12px rgba(83, 83, 83, 0.22);
+
+}
+
+#registerForm > .title {
+    font-size: 2rem;
+    margin-bottom: 1.875rem;
+    text-align: center;
+
+    font-weight: 500;
+}
+
+#registerForm > .section-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+}
+
+#registerForm > .section {
+    margin-bottom: 1.25rem;
+}
+
+#registerForm > .section.two-column {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+}
+
+#registerForm > .section > .input-pair {
+    position: relative;
+
+    align-items: stretch;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    justify-content: flex-start;
+
+    margin-bottom: 1rem;
+}
+
+#registerForm > .section > .input-pair > .label {
+    font-size: 0.9375rem;
+}
+
+#registerForm > .section > .input-pair input[type="text"],
+#registerForm > .section > .input-pair input[type="password"],
+#registerForm > .section > .input-pair input[type="date"],
+#registerForm > .section > .input-pair input[type="number"],
+#registerForm > .section > .input-pair select {
+    width: 100%;
+    padding: 0.625rem 0.75rem;
+    font-size: 0.875rem;
+}
+
+#registerForm > .section > .input-pair > .radio-group {
+    align-items: stretch;
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+}
+
+#registerForm > .section > .input-pair > .radio-group > .radio-selector {
+    /*border: 0.0625rem solid #e0e2e4;*/
+    width: 3.25rem;
+    height: 2.375rem;
+
+    align-items: center;
+    display: flex;
+    justify-content: center;
+
+    border-top: 0.0625rem solid #e0e2e4;
+    border-bottom: 0.0625rem solid #e0e2e4;
+}
+
+#registerForm > .section > .input-pair > .radio-group > .radio-selector:first-child {
+    border-left: 0.0625rem solid #e0e2e4;
+    border-top-left-radius: 0.5rem;
+    border-bottom-left-radius: 0.5rem;
+}
+
+#registerForm > .section > .input-pair > .radio-group > .radio-selector:last-child {
+    border-right: 0.0625rem solid #e0e2e4;
+    border-top-right-radius: 0.5rem;
+    border-bottom-right-radius: 0.5rem;
+}
+
+#registerForm > .section > .input-pair > .radio-group > .radio-selector:has(input[type="radio"]:checked) {
+    background-color: #86b6f6;
+    color: #f0f2f4;
+}
+
+#registerForm > .section > .input-pair > .radio-group > .radio-selector > input[type="radio"] {
+    display: none;
+}
+
+#registerForm > .section > .input-pair > .warning {
+    position: absolute;
+    right: 0;
+
+    color: #dc0d0d;
+    font-weight: 500;
+
+    display: none;
+}
+
+#registerForm > .section > .input-pair > .warning.-visible {
+    display: block;
+}
+
+#registerForm .term-wrapper > textarea {
+    width: 100%;
+    height: 10rem;
+    resize: vertical;
+    border: 0.0625rem solid var(--color-border);
+}
+
+.button-container {
+    display: flex;
+    justify-content: space-between;
+}
+

@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.kgh.exercisemanagement.mappers.InbodyMapper">
+    <delete id="deleteByUserIdAndInbodyAt">
+        DELETE
+        FROM `ex_management`.`inbody_logs`
+        WHERE `user_id` = #{userId}
+          AND `inbody_at` = #{inbodyAt}
+        LIMIT 1
+    </delete>
+    <insert id="insertInbody">
+        INSERT INTO `ex_management`.`inbody_logs`(`user_id`, `inbody_at`, `height`, `weight`, `create_at`,
+                                                  `modified_at`, `skeletal_muscle_mass`, `body_fat_mass`)
+        VALUES (#{inbody.userId}, #{inbody.inbodyAt}, #{inbody.height}, #{inbody.weight}, #{inbody.createdAt},
+                #{inbody.modifiedAt}, #{inbody.skeletalMuscleMass},
+                #{inbody.bodyFatMass})
+    </insert>
+    <update id="update">
+        UPDATE `ex_management`.`inbody_logs`
+        SET `user_id`              = #{inbody.userId},
+            `inbody_at`            = #{inbody.inbodyAt},
+            `height`               = #{inbody.height},
+            `weight`               = #{inbody.weight},
+            `create_at`            = #{inbody.createdAt},
+            `skeletal_muscle_mass` = #{inbody.skeletalMuscleMass},
+            `body_fat_mass`        = #{inbody.bodyFatMass},
+            `modified_at`          = #{inbody.modifiedAt}
+        WHERE `user_id` = #{userId}
+          AND `inbody_at` = #{inbodyAt}
+        LIMIT 1
+    </update>
+    <select id="selectLatestById" resultType="com.kgh.exercisemanagement.entities.InbodyEntity">
+        SELECT `user_id`              AS `userId`,
+               `inbody_at`            AS `inbodyAt`,
+               `height`               AS `height`,
+               `weight`               AS `weight`,
+               `create_at`            AS `createdAt`,
+               `modified_at`          AS `modifiedAt`,
+               `skeletal_muscle_mass` AS `skeletalMuscleMass`,
+               `body_fat_mass`        AS `bodyFatMass`
+        FROM `ex_management`.`inbody_logs`
+        WHERE `user_id` = #{userId}
+        ORDER BY `inbody_at` DESC
+        LIMIT 1
+    </select>
+    <select id="selectAll" resultType="com.kgh.exercisemanagement.entities.InbodyEntity">
+        SELECT `user_id`              AS `userId`,
+               `inbody_at`            AS `inbodyAt`,
+               `height`               AS `height`,
+               `weight`               AS `weight`,
+               `create_at`            AS `createdAt`,
+               `modified_at`          AS `modifiedAt`,
+               `skeletal_muscle_mass` AS `skeletalMuscleMass`,
+               `body_fat_mass`        AS `bodyFatMass`
+        FROM `ex_management`.`inbody_logs`
+        WHERE `user_id` = #{userId}
+
+        ORDER BY `inbody_at` DESC
+    </select>
+
+    <select id="selectByUserIdAndInbodyAt" resultType="com.kgh.exercisemanagement.entities.InbodyEntity">
+        SELECT `user_id`              AS `userId`,
+               `inbody_at`            AS `inbodyAt`,
+               `height`               AS `height`,
+               `weight`               AS `weight`,
+               `create_at`            AS `createdAt`,
+               `modified_at`          AS `modifiedAt`,
+               `skeletal_muscle_mass` AS `skeletalMuscleMass`,
+               `body_fat_mass`        AS `bodyFatMass`
+        FROM `ex_management`.`inbody_logs`
+        WHERE `user_id` = #{userId}
+          AND `inbody_at` = #{inbodyAt}
+        LIMIT 1
+    </select>
+
+    <select id="selectRecentInbody" resultType="com.kgh.exercisemanagement.entities.InbodyEntity">
+        SELECT `user_id`              AS `userId`,
+               `inbody_at`            AS `inbodyAt`,
+               `height`               AS `height`,
+               `weight`               AS `weight`,
+               `create_at`            AS `createdAt`,
+               `modified_at`          AS `modifiedAt`,
+               `skeletal_muscle_mass` AS `skeletalMuscleMass`,
+               `body_fat_mass`        AS `bodyFatMass`
+        FROM `ex_management`.`inbody_logs`
+        WHERE `user_id` = #{userId}
+        ORDER BY `create_at` DESC
+        LIMIT 1;
+
+    </select>
+</mapper>

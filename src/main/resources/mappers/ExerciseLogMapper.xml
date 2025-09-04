@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.kgh.exercisemanagement.mappers.ExerciseLogMapper" >
+    <insert id="insert">
+        INSERT INTO `ex_management`.`exercise_logs`
+        (`id`, `exercise_at`, `exercise_type`, `exercise_name`, `exercise_time`, `detail`, `memo`, `created_at`, `modified_at`)
+        VALUES (#{log.id}, #{log.exerciseAt}, #{log.exerciseType}, #{log.exerciseName}, #{log.exerciseTime}, #{log.detail}, #{log.memo}, #{log.createdAt}, #{log.modifiedAt})
+    </insert>
+    <update id="update">
+        UPDATE `ex_management`.`exercise_logs`
+        SET `id` = #{id},
+            `exercise_type` = #{exerciseType},
+            `exercise_name` = #{exerciseName},
+            `exercise_time` = #{exerciseTime},
+            `detail` = #{detail},
+            `memo` = #{memo},
+            `modified_at` = #{modifiedAt}
+        WHERE `id` = #{id}
+        AND `exercise_at` = #{exerciseAt}
+        LIMIT 1
+    </update>
+    <delete id="delete">
+        DELETE FROM `ex_management`.`exercise_logs`
+        WHERE `id` = #{id}
+          AND `exercise_at` = #{exerciseAt}
+        LIMIT 1
+    </delete>
+    <select id="selectById" resultType="com.kgh.exercisemanagement.entities.ExerciseLogEntity">
+        SELECT `id` AS `id`, `exercise_at` AS `exerciseAt`, `exercise_type` AS `exerciseType`, `exercise_name` AS `exerciseName`, `exercise_time` AS `exerciseTime`, `detail` AS `detail`, `memo` AS `memo`, `created_at` AS `createdAt`, `modified_at` AS `modifiedAt`
+        FROM `ex_management`.`exercise_logs`
+        WHERE `id` = #{id}
+        ORDER BY `exercise_at` DESC
+    </select>
+
+    <select id="selectByIdAndExercsieAt" resultType="com.kgh.exercisemanagement.entities.ExerciseLogEntity">
+        SELECT `id` AS `id`, `exercise_at` AS `exerciseAt`, `exercise_type` AS exerciseType, `exercise_name` AS `exerciseName`, `exercise_time` AS `exerciseTime`, `detail` AS `detail`, `created_at` AS `createdAt`, `modified_at` AS `modifiedAt`, `memo` AS `memo`
+        FROM `ex_management`.`exercise_logs`
+        WHERE `id` = #{id}
+          AND `exercise_at` = #{exerciseAt}
+        LIMIT 1
+    </select>
+    <select id="selectLogsByFilters" resultType="com.kgh.exercisemanagement.entities.ExerciseLogEntity">
+        SELECT `id` AS `id`, `exercise_at` AS `exerciseAt`, `exercise_type` AS exerciseType, `exercise_name` AS `exerciseName`, `exercise_time` AS `exerciseTime`, `detail` AS `detail`, `created_at` AS `createdAt`, `modified_at` AS `modifiedAt`, `memo` AS `memo`
+        FROM `ex_management`.`exercise_logs`
+        WHERE `id` = #{id}
+        <if test="start != null and end != null">
+            AND `exercise_at` BETWEEN #{start} AND #{end}
+        </if>
+        <if test="type != null and type != '' and type != 'all'">
+            AND `exercise_type` = #{type}
+        </if>
+        ORDER BY `exercise_at` DESC
+    </select>
+    <select id="selectRecentExercise" resultType="com.kgh.exercisemanagement.entities.ExerciseLogEntity">
+        SELECT `id` AS `id`, `exercise_at` AS `exerciseAt`, `exercise_type` AS exerciseType, `exercise_name` AS `exerciseName`, `exercise_time` AS `exerciseTime`, `detail` AS `detail`, `created_at` AS `createdAt`, `modified_at` AS `modifiedAt`, `memo` AS `memo`
+        FROM `ex_management`.`exercise_logs`
+        WHERE `id` = #{id}
+        ORDER BY `created_at` DESC
+        LIMIT 1
+    </select>
+
+
+</mapper>

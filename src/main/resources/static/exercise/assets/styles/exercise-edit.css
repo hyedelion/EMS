@@ -1,0 +1,44 @@
+
+#editForm > .form-grid > .form-group > label {
+    text-wrap: nowrap;
+}
+#editForm > .form-grid > .form-group > .input{
+    width: 100%;
+}
+#editForm > .form-grid > .form-group > .select{
+    width: 100%;
+}
+#editForm > .form-grid > .form-group > .textarea{
+    width: 100%;
+}
+.-object-button.--color-blue.modify {
+    margin-bottom: 0.325rem;
+}
+#editForm > .form-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+#editForm .form-group {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+}
+
+#editForm .form-group > label {
+    flex: 0 0 120px;
+    text-align: start;
+    font-weight: 500;
+}
+
+#editForm .form-group > .input,
+#editForm .form-group > .select,
+#editForm .form-group > .textarea {
+    flex: 1;
+    padding: 1rem;
+    font-size: 1rem;
+    width: auto;
+    box-sizing: border-box;
+}

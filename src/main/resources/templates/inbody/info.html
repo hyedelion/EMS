@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMS - 인바디 일지</title>
+    <link rel="stylesheet" href="/assets/styles/common.css">
+    <link rel="stylesheet" href="/inbody/assets/styles/inbody_log.css">
+    <link rel="icon" href="/assets/images/fav-logo.png">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script defer src="/inbody/assets/scripts/inbody.js"></script>
+</head>
+<body>
+
+<header id="header">
+    <div class="container header-content">
+        <span class="logo">
+            <img class="logo-img" src="/assets/images/logo.png" alt="ems-logo">
+            <span class="logo-text">EMS</span>
+        </span>
+        <nav class="user-nav">
+            <span class="username" th:text="${session.signedUser.getName()} + '님'"></span>
+            <a href="/user/logout" class="logout-btn">로그아웃</a>
+        </nav>
+    </div>
+</header>
+
+<div id="inbodyDialog" class="">
+    <form novalidate id="inbodyDialogForm">
+        <span class="title">인바디 기록
+            <span class="stretch" role="none"></span>
+            <button class="closeButton -object-button --color-gray" name="close" type="button">닫기</button>
+        </span>
+        <div class="first">
+            <label class="label">측정일 <input class="input" type="date" id="dialogInbodyAt" required></label>
+            <label class="label">신장(cm) <input class="input" type="number" id="dialogHeight" step="0.1"></label>
+            <label class="label">체중(kg) <input class="input" type="number" id="dialogWeight" step="0.1"></label>
+            <label class="label">골격근량 <input class="input" type="number" id="dialogMuscle" step="0.1"></label>
+            <label class="label">체지방량 <input class="input" type="number" id="dialogFat" step="0.1"></label>
+            <label class="label">
+                <button name="deleteInbodyButton" class="button -object-button --color-red" type="submit">삭제</button>
+                <button name="modifyInbodyButton" class="button -object-button --color-gray" type="submit">수정</button>
+            </label>
+        </div>
+    </form>
+</div>
+
+<div id="content-wrapper">
+    <aside id="sidebar">
+        <nav class="sidebar-nav">
+            <ul>
+                <li><a href="/user/info">마이페이지</a></li>
+                <li><a href="/exercise/register">운동 일지 등록</a></li>
+                <li><a href="/exercise/log">운동 일지 조회</a></li>
+                <li><a href="/meal/info">식단 일지</a></li>
+                <li><a href="/inbody/info" class="active">인바디 일지</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main id="main-content">
+        <section class="page-header">
+            <h1>BMI 정보</h1>
+            <p>신체 정보를 입력하고 관리해보세요.</p>
+        </section>
+        <div class="content-area">
+            <div class="user-info">
+                <label class="label">
+                    <span class="title">아이디</span>
+                    <span class="id" th:text="${session.signedUser.getId()}">sample</span>
+                </label>
+                <label class="label">
+                    <span class="title">신장</span>
+                    <span class="height" th:text="${inbody == null ? '자료 없음' : inbody.getHeight()}">166cm</span>
+                </label>
+                <label class="label">
+                    <span class="title">생년월일</span>
+                    <span class="age" th:text="${session.signedUser.getBirth()}">28</span>
+                </label>
+                <label class="label">
+                    <span class="title">성별</span>
+                    <span class="gender" th:text="${session.signedUser.getGender()}">남</span>
+                </label>
+            </div>
+            <div id="new-info" class="new-info">
+                <span class="--title">새로운 인바디 추가하기</span>
+                <div class="inbody-form">
+                    <label class="label">측정일 <input id="date" class="input" type="date" name="date" required></label>
+                    <label class="label">신장(cm) <input id="height" class="input" type="number" name="height" step="0.1"></label>
+                    <label class="label">체중(kg) <input id="weight" class="input" type="number" name="weight" step="0.1"></label>
+                    <label class="label">골격근량(kg) <input id="muscle" class="input" type="number" name="muscle" step="0.1"></label>
+                    <label class="label">체지방량(kg) <input id="fat" class="input" type="number" name="fat" step="0.1"></label>
+                    <button name="insertInbodyButton" class="button" type="submit">추가</button>
+                </div>
+            </div>
+
+
+            <div class="--title">가장 최근 기록
+                <span class="latest-inbody" th:text="${inbody == null ? '자료 없음' : '('+inbody.getInbodyAt()+')'}">(2025.05.11)</span>
+            </div>
+            <div id="analysis" class="analysis">
+
+                <h2 class="title">골격근 - 지방 분석
+                    <span class="eng-title"> Muscle-Fat Analysis</span>
+                </h2>
+                <div class="graph">
+                    <span class="span">체중 (kg)</span>
+                    <div class="bar weight"
+                         th:if="${inbody == null or inbody.weight == null}"
+                         th:text="'자료 없음'"></div>
+
+                    <div class="bar weight"
+                         th:if="${inbody != null and inbody.weight != null}"
+                         th:style="'width:' + (${inbody.weight} / 100.0 * 100) + '%'"
+                         th:text="${inbody.weight} + ' kg'"></div>
+                </div>
+
+                <div class="graph">
+                    <span class="span">골격근량 (kg)</span>
+                    <div class="bar skeletal-muscle-mass"
+                         th:if="${inbody == null or inbody.skeletalMuscleMass == null}"
+                         th:text="'자료 없음'"></div>
+                    <div class="bar skeletal-muscle-mass"
+                         th:if="${inbody != null and inbody.skeletalMuscleMass != null}"
+                         th:style="'width:' + (${inbody.skeletalMuscleMass} / 50.0 * 100) + '%'"
+                         th:text="${inbody.skeletalMuscleMass} + ' kg'"></div>
+                </div>
+
+                <div class="graph">
+                    <span class="span">체지방량 (kg)</span>
+                    <div class="bar body-fat-mass"
+                         th:if="${inbody == null or inbody.bodyFatMass == null}"
+                         th:text="'자료 없음'"></div>
+                    <div class="bar body-fat-mass"
+                         th:if="${inbody != null and inbody.bodyFatMass != null}"
+                         th:style="'width:' + (${inbody.bodyFatMass} / 50.0 * 100) + '%'"
+                         th:text="${inbody.bodyFatMass} + ' kg'"></div>
+                </div>
+            </div>
+
+            <div class="analysis">
+                <h2 class="title">비만 분석
+                    <span class="eng-title"> Obesity Analysis</span>
+                </h2>
+                <div class="graph">
+                    <span class="span">BMI (kg/m<sup>2</sup>)</span>
+                    <div class="bar bmi"
+                         th:if="${inbody == null or inbody.height == null or inbody.weight == null}"
+                         th:text="'자료 없음'"></div>
+
+                    <div class="bar bmi"
+                         th:if="${inbody != null and inbody.height != null and inbody.weight != null}"
+                         th:style="'width:' + ${#numbers.formatDecimal(inbody.weight / ((inbody.height / 100.0) * (inbody.height / 100.0)), 1, 1)} + '%'"
+                         th:text="${#numbers.formatDecimal(inbody.weight / ((inbody.height / 100.0) * (inbody.height / 100.0)), 1, 1)} + ' kg/m²'">
+                    </div>
+                </div>
+                <div class="graph">
+                    <span class="span">체지방률 (%)</span>
+                    <div class="bar pbf"
+                         th:if="${inbody == null or inbody.height == null or inbody.weight == null}"
+                         th:text="'자료 없음'"></div>
+
+                    <!-- 남자일 경우 -->
+                    <div class="bar pbf"
+                         th:if="${inbody != null and inbody.height != null and inbody.weight != null and session.signedUser.gender == 'M'}"
+                         th:style="'width:' + (${(0.5 * inbody.weight) + (0.03 * inbody.height) - 24.0}) + '%'"
+                         th:text="${(0.5 * inbody.weight) + (0.03 * inbody.height) - 24.0} + '%'">
+                    </div>
+
+                    <!-- 여자일 경우 -->
+                    <div class="bar pbf"
+                         th:if="${inbody != null and inbody.height != null and inbody.weight != null and session.signedUser.gender == 'F'}"
+                         th:style="'width:' + (${(0.5 * inbody.weight) + (0.03 * inbody.height) - 13.0}) + '%'"
+                         th:text="${(0.5 * inbody.weight) + (0.03 * inbody.height) - 13.0} + '%'">
+                    </div>
+                </div>
+            </div>
+            <div class="history">
+                <h2 class="title">신체변화
+                    <span class="eng-title"> Body Composition History</span>
+                    <button id="modifyInbodyButton" class="modifyButton" type="submit">기록 수정하기</button>
+                </h2>
+                <div class="graph">
+                    <span class="span">체중 (kg)</span>
+                    <!--                    <div class="bar">66.0kg</div>-->
+                    <!--                    <div class="bar">66.0kg</div>-->
+                    <!--                    <div class="bar">66.0kg</div>-->
+                    <!--                    <div class="bar">66.0kg 꺾은선그래프</div>-->
+                    <canvas class="graph" id="weightGraph" width="600" height="100">!</canvas>
+                </div>
+                <div class="graph">
+                    <span class="span">골격근량 (kg)</span>
+                    <canvas class="graph" id="muscleGraph" width="600" height="100">!</canvas>
+                </div>
+                <div class="graph">
+                    <span class="span">체지방률 (%)</span>
+                    <canvas class="graph" id="fatGraph" width="600" height="100">!</canvas>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+</body>
+</html>

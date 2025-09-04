@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.kgh.exercisemanagement.mappers.MealTypeMapper">
+    <select id="selectTypeAll" resultType="com.kgh.exercisemanagement.entities.MealTypeEntity">
+        SELECT `type`         AS `type`,
+               `display_text` AS `displayText`,
+               `type_order`   AS `typeOrder`
+        FROM `ex_management`.`meal_types`
+        ORDER BY `type_order`
+    </select>
+</mapper>

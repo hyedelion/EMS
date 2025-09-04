@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>EMS - 식단 일지</title>
+    <link rel="stylesheet" href="/assets/styles/common.css">
+    <link rel="stylesheet" href="/meal/assets/styles/info.css">
+    <link rel="icon" href="/assets/images/fav-logo.png">
+    <script src="/assets/scripts/common.js"></script>
+    <script defer src="/assets/scripts/dialog.js"></script>
+    <script defer src="/meal/assets/scripts/info.js"></script>
+</head>
+<body>
+<header id="header">
+    <div class="container header-content">
+        <span class="logo">
+            <img class="logo-img" src="/assets/images/logo.png" alt="ems-logo">
+            <span class="logo-text">EMS</span>
+        </span>
+        <nav class="user-nav">
+            <span class="username" th:text="${session.signedUser.getName()} + '님'"></span>
+            <a href="/user/logout" class="logout-btn">로그아웃</a>
+        </nav>
+    </div>
+</header>
+<div id="mealInfoDialog">
+    <form novalidate id="mealInfoDialogForm">
+        <div class="mealInfoItem">
+            <span class="title">식단 수정하기</span>
+            <div class="content">
+                <label class="label">
+                    <span class="caption">식사 일자</span>
+                    <input disabled readonly class="field" id="mealInfoDialogAt" name="mealAt"
+                           type="text">
+                </label>
+                <label class="label">
+                    <span class="caption">식사 구분</span>
+                    <input disabled readonly class="field" id="mealInfoDialogType" name="mealType"
+                           type="text">
+                </label>
+                <label class="label">
+                    <span class="caption">식사</span>
+                    <textarea class="field" id="mealInfoDialogInput" name="mealInput" rows="3"></textarea>
+                </label>
+                <label class="label">
+                    <span class="caption">칼로리</span>
+                    <input autocomplete="off" class="field inputKcal" id="mealInfoDialogInputKcal" maxlength="5"
+                           minlength="0" name="kcal" spellcheck="false" type="text">
+                    <span class="kcal">kcal</span>
+                </label>
+            </div>
+            <div class="button-container">
+                <button class="-object-button --color-green save" type="submit">저장</button>
+                <button class="-object-button --color-gray cancel" type="button">닫기</button>
+            </div>
+        </div>
+    </form>
+</div>
+<div id="content-wrapper">
+    <aside id="sidebar">
+        <nav class="sidebar-nav">
+            <ul>
+                <li><a href="/user/info">마이페이지</a></li>
+                <li><a href="/exercise/register">운동 일지 등록</a></li>
+                <li><a href="/exercise/log">운동 일지 조회</a></li>
+                <li><a href="/meal/info" class="active">식단 일지</a></li>
+                <li><a href="/inbody/info">인바디 일지</a></li>
+            </ul>
+        </nav>
+    </aside>
+    <main id="main-content">
+        <section class="page-header">
+            <h1>식단 일지 등록</h1>
+            <p>식단 일지를 입력하고 관리해보세요.</p>
+        </section>
+        <div class="content-area">
+            <form novalidate id="mealForm">
+                <div class="mealAdd">
+                    <span class="caption">식단</span>
+                    <button class="addButton" type="button">+ 추가</button>
+                </div>
+                <div class="mealItem">
+                    <div class="first">
+                        <label class="label">
+                            <span class="caption">식사 구분</span>
+                            <select class="select" name="mealType" required></select>
+                        </label>
+                        <label class="label">
+                            <span class="caption">식사 일자</span>
+                            <input required autocomplete="off" class="-object-field" id="mealDate" name="mealAt" type="date">
+                        </label>
+                    </div>
+                    <div class="second">
+                        <label class="label">
+                            <span class="caption">식사</span>
+                            <textarea required class="mealTextarea" id="inputMeal" name="mealInput" rows="3"
+                                      placeholder="예: 먹은 음식을 입력해주세요. (255자 이하로 작성해주세요.)"></textarea>
+                        </label>
+                        <label class="label kcal">
+                            <span class="caption">총 칼로리 (kcal)</span>
+                            <input autocomplete="off" class="-object-field inputKcal" id="inputKcal" maxlength="5"
+                                   minlength="0" name="kcal" spellcheck="false" type="text"
+                                   placeholder="예: 10,000 이하">
+                        </label>
+                    </div>
+                    <div class="button-container">
+                        <button class="-object-button --color-blue" type="submit">추가</button>
+                        <button class="-object-button addMealReset --color-gray" id="reset" type="reset">초기화</button>
+                    </div>
+                </div>
+            </form>
+            <form novalidate id="mealGridForm" method="post">
+                <div class="search">
+                    <button class="button one" type="button"><img src="/meal/assets/images/grid_one.png" alt=""
+                                                                  class="image"></button>
+                    <button class="button two" type="button"><img src="/meal/assets/images/grid_two.png" alt=""
+                                                                  class="image"></button>
+                    <button class="button three" type="button"><img src="/meal/assets/images/grid_three.png" alt=""
+                                                                    class="image"></button>
+                    <button class="button four" type="button"><img src="/meal/assets/images/grid_four.png" alt=""
+                                                                   class="image"></button>
+                    <div class="stretch" role="none"></div>
+                    <label class="label">
+                        <span class="caption">날짜</span>
+                        <input autocomplete="off" class="-object-field" name="searchMealAt" type="date">
+                        <span class="caption">식사 구분</span>
+                        <select class="select" name="searchMealType">
+                            <!--<option value="breakfast">아침</option>-->
+                            <!--<option value="lunch">점심</option>-->
+                            <!--<option value="dinner">저녁</option>-->
+                        </select>
+                        <button class="-object-button search --color-blue" type="button">조회</button>
+                        <button class="-object-button reset --color-gray" type="button">초기화</button>
+                    </label>
+                </div>
+                <div class="noResult">
+                    <span class="caption">저장된 식단 일지가 없습니다.</span>
+                </div>
+                <div class="gridBox">
+                    <!--<div class="mealLogBox">
+                        <div class="titleBox">
+                            <span class="title">2025-05-14</span>
+                            <span class="type">아침</span>
+                        </div>
+                        <div class="contentBox">
+                            <span class="kcal">60 칼로리</span>
+                            <span class="content">밥 먹은거/<br>밥 먹은거/<br>밥 먹은거/<br>밥 먹은거/<br>밥 먹은거</span>
+                        </div>
+                        <div class="button-container">
+                            <button class="update -object-button &#45;&#45;color-gray" type="button">수정</button>
+                            <button class="delete" type="button">삭제</button>
+                        </div>
+                    </div>-->
+                </div>
+            </form>
+        </div>
+    </main>
+</div>
+</body>
+</html>

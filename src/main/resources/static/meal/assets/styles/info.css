@@ -1,0 +1,374 @@
+@charset "UTF-8";
+
+/* --------------------mealInfoDialog-------------------- */
+#mealInfoDialog {
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #17202aa0;
+    opacity: 0;
+    pointer-events: none;
+    position: fixed;
+    transition-duration: 125ms;
+    transition-property: opacity;
+    transition-timing-function: ease;
+    z-index: 2;
+}
+
+#mealInfoDialog.-visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+#mealInfoDialog > #mealInfoDialogForm {
+    top: 50%;
+    left: 50%;
+    max-height: 90%;
+    background-color: #ffffff;
+    border-radius: 0.5rem;
+    padding: 2rem;
+    position: absolute;
+    transform: scale(97.5%) translate(-50%, -50%);
+    transition-duration: 125ms;
+    transition-property: transform;
+    transition-timing-function: ease;
+    overflow: hidden auto;
+}
+
+#mealInfoDialog > #mealInfoDialogForm > .mealInfoItem {
+    align-items: stretch;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    justify-content: flex-start;
+}
+
+#mealInfoDialog > #mealInfoDialogForm > .mealInfoItem > .title {
+    padding: 0 0 1rem 0;
+    font-size: 1.625rem;
+    font-weight: 600;
+}
+
+#mealInfoDialog > #mealInfoDialogForm > .mealInfoItem > .content {
+    align-items: flex-start;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    justify-content: flex-start;
+}
+
+#mealInfoDialog > #mealInfoDialogForm > .mealInfoItem > .content > .label {
+    width: 100%;
+
+    align-items: center;
+    display: flex;
+    flex-direction: row;
+    gap: 0.5rem;
+    justify-content: flex-start;
+}
+
+#mealInfoDialog > #mealInfoDialogForm > .mealInfoItem > .content > .label > .caption {
+    width: 5rem;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+#mealInfoDialog > #mealInfoDialogForm > .mealInfoItem > .content > .label > .field {
+    flex-grow: 1;
+}
+
+#mealInfoDialog > #mealInfoDialogForm > .mealInfoItem > .content > .label > .field:read-only {
+    background-color: silver;
+}
+
+#mealInfoDialog > #mealInfoDialogForm > .mealInfoItem > .content > .label > .field:focus {
+    outline: none;
+}
+
+#mealInfoDialog > #mealInfoDialogForm > .mealInfoItem > .button-container {
+    align-items: stretch;
+    display: flex;
+    flex-direction: row;
+    gap: 0.5rem;
+    justify-content: flex-end;
+}
+
+
+/* --------------------mealForm-------------------- */
+#mealForm {
+    background-color: var(--color-white);
+    border: 0.0625rem solid var(--color-border);
+    padding: 2rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.05);
+
+    align-items: flex-start;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+#mealForm > .mealAdd {
+    border-bottom: 0.0625rem solid var(--color-border);
+    padding: 0 0 1rem 0;
+    width: 100%;
+
+    align-items: center;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+#mealForm > .mealAdd > .caption {
+    color: var(--color-header);
+    font-size: 1.375rem;
+    font-weight: 600;
+
+    margin-left: 1.5rem;
+}
+
+#mealForm > .mealAdd > .addButton {
+    border: none;
+    background-color: rgba(0, 0, 0, 0);
+    cursor: pointer;
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 400;
+    margin-right: 1.25rem;
+}
+
+#mealForm > .mealItem {
+    padding: 1rem 0 0 0;
+    width: 100%;
+
+    align-items: stretch;
+    display: none;
+    flex-direction: column;
+    gap: 1.5rem;
+    justify-content: flex-start;
+}
+
+#mealForm > .mealItem.-visible {
+    display: flex;
+}
+
+#mealForm > .mealItem > .first,
+#mealForm > .mealItem > .second {
+    align-items: stretch;
+    display: flex;
+    flex-direction: row;
+    gap: 1.5rem;
+    justify-content: flex-start;
+}
+
+#mealForm > .mealItem > .first > .label,
+#mealForm > .mealItem > .second > .label {
+    flex-grow: 1;
+
+    align-items: flex-start;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    justify-content: flex-start;
+}
+
+#mealForm > .mealItem > .first > .label > .select,
+#mealForm > .mealItem > .first > .label > input {
+    width: 100%;
+}
+
+#mealForm > .mealItem > .second > .label.kcal {
+    flex-grow: 0;
+}
+
+#mealForm > .mealItem > .first > .label > .caption,
+#mealForm > .mealItem > .second > .label > .caption {
+    background-color: var(--color-white);
+    color: var(--color-header);
+    font-weight: 600;
+}
+
+#mealForm > .mealItem > .second > .label > .mealTextarea {
+    width: 100%;
+}
+
+#mealForm > .mealItem > .second > .label.kcal > .inputKcal {
+    width: 10rem;
+}
+
+#mealForm > .mealItem > .button-container {
+    align-items: stretch;
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+    justify-content: flex-start;
+}
+
+
+
+/* --------------------mealGridForm-------------------- */
+#mealGridForm {
+    width: 100%;
+    margin-top: 2.5rem;
+
+    align-items: stretch;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    justify-content: flex-start;
+}
+
+#mealGridForm > .search {
+    width: 100%;
+
+    align-items: center;
+    display: flex;
+    flex-direction: row;
+    gap: 0.5rem;
+    justify-content: flex-start;
+}
+
+#mealGridForm > .search > .label {
+    align-items: center;
+    display: flex;
+    flex-direction: row;
+    gap: 1.25rem;
+    justify-content: flex-end;
+}
+
+#mealGridForm > .search > .label > .caption {
+    color: var(--color-header);
+    font-weight: 500;
+}
+
+#mealGridForm > .search > .button {
+    border: 0.0625rem solid var(--color-border);
+    background-color: transparent;
+    width: 1.5rem;
+    height: 1.5rem;
+}
+
+#mealGridForm > .search > .button.one,
+#mealGridForm > .search > .button.two,
+#mealGridForm > .search > .button.three {
+    padding: 0.175rem;
+}
+
+#mealGridForm > .search > .button.four {
+    padding: 0.0625rem;
+}
+
+#mealGridForm > .search > .button > .image {
+    width: 100%;
+    height: 100%;
+}
+
+#mealGridForm > .search > .stretch {
+    flex-grow: 1;
+}
+
+#mealGridForm > .noResult {
+    width: 100%;
+    height: 10rem;
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+
+#mealGridForm > .noResult.-visible {
+    display: flex;
+}
+
+#mealGridForm > .noResult > .caption {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+#mealGridForm > .gridBox {
+    width: 100%;
+    height: auto;
+
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(2, 1fr);
+    flex-shrink: 1;
+    flex-grow: 1;
+}
+
+#mealGridForm > .gridBox > .mealLogBox {
+    background-color: var(--color-white);
+    border: 0.0625rem solid var(--color-border);
+    padding: 1rem;
+    border-radius: 0.75rem;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.05);
+
+    position: relative;
+
+    align-items: stretch;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    justify-content: flex-start;
+}
+
+#mealGridForm > .gridBox > .mealLogBox > .titleBox {
+    align-items: stretch;
+    display: flex;
+    flex-direction: row;
+    gap: 0.5rem;
+    justify-content: space-between;
+}
+
+#mealGridForm > .gridBox > .mealLogBox > .titleBox > .title {
+    font-size: 1.375rem;
+    font-weight: 500;
+}
+
+#mealGridForm > .gridBox > .mealLogBox > .titleBox > .type {
+    font-size: 1.5rem;
+    font-weight: 500;
+}
+
+#mealGridForm > .gridBox > .mealLogBox > .contentBox {
+    align-items: stretch;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    justify-content: space-between;
+}
+
+#mealGridForm > .gridBox > .mealLogBox > .contentBox > .content {
+    width: 100%;
+    font-size: 1rem;
+    font-weight: 300;
+    word-break: break-all;
+}
+
+#mealGridForm > .gridBox > .mealLogBox > .contentBox > .kcal {
+    width: 100%;
+    text-align: right;
+    border-bottom: 0.0625rem solid var(--color-border);
+
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+#mealGridForm > .gridBox > .mealLogBox > .stretch {
+    flex-grow: 1;
+}
+
+#mealGridForm > .gridBox > .mealLogBox > .button-container {
+    width: 100%;
+
+    align-items: stretch;
+    display: flex;
+    flex-direction: row;
+    gap: 0.5rem;
+    justify-content: flex-end;
+}
+
+#mealGridForm > .gridBox > .mealLogBox > .button-container > .-object-button {
+    font-size: 0.875rem;
+    padding: 0.5rem 0.75rem;
+}

@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.kgh.exercisemanagement.mappers.UserMapper">
+
+    <insert id="insert">
+        INSERT INTO `ex_management`.`users`
+        (`id`, `password`, `salt`, `name`, `birth`, `tel`, `gender`, `term_agreed_at`, `marketing_agreed_at`, `is_admin`, `is_deleted`, `is_suspended`, `created_at`, `modified_at`, `address_sido`, `address_gugun`, `height`, `weight`)
+        VALUES (#{user.id}, #{user.password}, #{user.salt}, #{user.name}, #{user.birth}, #{user.tel}, #{user.gender}, #{user.termAgreedAt}, #{user.marketingAgreedAt}, #{user.isAdmin}, #{user.isDeleted}, #{user.isSuspended}, #{user.createdAt}, #{user.modifiedAt}, #{user.addressSido}, #{user.addressGugun}, #{user.height}, #{user.weight})
+    </insert>
+
+    <select id="selectById" resultType="com.kgh.exercisemanagement.entities.UserEntity">
+        SELECT `id`                  AS 'id',
+               `password`            AS 'password',
+               `salt`                AS 'salt',
+               `name`                AS 'name',
+               `birth`               AS 'birth',
+               `tel`                 AS 'tel',
+               `gender`              AS 'gender',
+               `term_agreed_at`      AS 'termAgreedAt',
+               `marketing_agreed_at` AS 'marketingAgreedAt',
+               `is_admin`            AS 'isAdmin',
+               `is_deleted`          AS 'isDeleted',
+               `is_suspended`        AS 'isSuspended',
+               `created_at`          AS 'createdAt',
+               `modified_at`         AS 'modifiedAt',
+               `address_sido`        AS 'addressSido',
+               `address_gugun`       AS 'addressGugun',
+               `height`              AS 'height',
+               `weight`              AS 'weight'
+        FROM `ex_management`.`users`
+        WHERE `id` = #{id}
+        LIMIT 1
+    </select>
+
+    <select id="selectByTel" resultType="com.kgh.exercisemanagement.entities.UserEntity">
+        SELECT `id`                  AS 'id',
+               `password`            AS 'password',
+               `salt`                AS 'salt',
+               `name`                AS 'name',
+               `birth`               AS 'birth',
+               `tel`                 AS 'tel',
+               `gender`              AS 'gender',
+               `term_agreed_at`      AS 'termAgreedAt',
+               `marketing_agreed_at` AS 'marketingAgreedAt',
+               `is_admin`            AS 'isAdmin',
+               `is_deleted`          AS 'isDeleted',
+               `is_suspended`        AS 'isSuspended',
+               `created_at`          AS 'createdAt',
+               `modified_at`         AS 'modifiedAt',
+               `address_sido`        AS 'addressSido',
+               `address_gugun`       AS 'addressGugun',
+               `height`              AS 'height',
+               `weight`              AS 'weight'
+        FROM `ex_management`.`users`
+        WHERE `tel` = #{tel}
+        LIMIT 1
+    </select>
+
+    <select id="selectCountById" resultType="java.lang.Integer">
+        SELECT COUNT(0)
+        FROM `ex_management`.`users`
+        WHERE `id` = #{id}
+    </select>
+
+    <select id="selectCountByTel" resultType="java.lang.Integer">
+        SELECT COUNT(0)
+        FROM `ex_management`.`users`
+        WHERE `tel` = #{tel}
+    </select>
+
+    <update id="update">
+        UPDATE `ex_management`.`users`
+        SET `password`            = #{user.password},
+            `salt`                = #{user.salt},
+            `name`                = #{user.name},
+            `birth`               = #{user.birth},
+            `tel`                 = #{user.tel},
+            `gender`              = #{user.gender},
+            `term_agreed_at`      = #{user.termAgreedAt},
+            `marketing_agreed_at` = #{user.marketingAgreedAt},
+            `is_admin`            = #{user.isAdmin},
+            `is_deleted`          = #{user.isDeleted},
+            `is_suspended`        = #{user.isSuspended},
+            `created_at`          = #{user.createdAt},
+            `modified_at`         = #{user.modifiedAt},
+            `address_sido`        = #{user.addressSido},
+            `address_gugun`       = #{user.addressGugun},
+            `height`              = #{user.height},
+            `weight`              = #{user.weight}
+        WHERE `id` = #{user.id}
+    </update>
+
+<!--    <select id="selectLogCountById" resultType="java.lang.Integer">-->
+<!--        SELECT COUNT(`exercise`.`id`),-->
+<!--               COUNT(`meal`.`id`),-->
+<!--               COUNT(`inbody`.`user_id`)-->
+<!--        FROM `ex_management`.`users` user-->
+<!--                 LEFT JOIN `ex_management`.`exercise_logs` `exercise` ON `exercise`.`id` = `user`.`id`-->
+<!--                 LEFT JOIN `ex_management`.`meal_logs` `meal` ON `meal`.`id` = `user`.`id`-->
+<!--                 LEFT JOIN `ex_management`.`inbody_logs` `inbody` ON `inbody`.`user_id` = `user`.`id`-->
+<!--        WHERE user.`id` = #{id}-->
+<!--        GROUP BY user.id-->
+<!--    </select>-->
+
+    <select id="selectLogCountById" resultType="com.kgh.exercisemanagement.dto.LogCountDTO">
+        SELECT
+            (SELECT COUNT(0) FROM `ex_management`.`exercise_logs` WHERE `id` = #{id}) AS exerciseCount,
+            (SELECT COUNT(0) FROM `ex_management`.`meal_logs` WHERE `id` = #{id}) AS mealCount,
+            (SELECT COUNT(0) FROM `ex_management`.`inbody_logs` WHERE `user_id` = #{id}) AS inbodyCount
+    </select>
+</mapper>

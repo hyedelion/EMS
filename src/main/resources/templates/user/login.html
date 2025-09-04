@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>EMS - 로그인</title>
+    <link href="/assets/styles/common.css" rel="stylesheet">
+    <link href="/user/assets/styles/login.css" rel="stylesheet">
+    <link rel="icon" href="/assets/images/fav-logo.png">
+    <script src="/assets/scripts/common.js"></script>
+    <script defer src="/assets/scripts/dialog.js"></script>
+    <script defer src="/user/assets/scripts/login.js"></script>
+</head>
+<body>
+<form novalidate id="loginForm">
+    <div class="loginImage">
+        <img src="/user/assets/images/login-logo.png" alt="ems-logo" class="image">
+    </div>
+    <div class="loginContent">
+        <h1 class="title">EMS</h1>
+        <label for="loginId" class="label">
+            <span class="subTitle">ID</span>
+            <input required autocomplete="off" class="input" id="loginId" name="id" maxlength="20" minlength="6"
+                   spellcheck="false"
+                   type="text">
+        </label>
+        <label for="loginPassword" class="label">
+            <span class="subTitle">Password</span>
+            <input required autocomplete="off" class="input" id="loginPassword" name="password" maxlength="20"
+                   minlength="8"
+                   spellcheck="false" type="password">
+        </label>
+        <div class="support-container">
+            <a class="link" href="/user/recover">계정 찾기</a>
+            <a class="link" href="/user/register">회원가입</a>
+        </div>
+        <div class="button-container">
+            <button type="submit" class="-object-button --color-blue">LOGIN</button>
+        </div>
+    </div>
+</form>
+</body>
+</html>

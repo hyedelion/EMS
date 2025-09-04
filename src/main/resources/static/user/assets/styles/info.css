@@ -1,0 +1,107 @@
+@charset "UTF-8";
+
+.content-area {
+    align-items: stretch;
+    display: flex;
+    flex-direction: column;
+    gap: 1.125rem;
+    justify-content: flex-start;
+
+    position: relative;
+}
+
+.content-area > .button-container {
+    position: absolute;
+    right: 0;
+    top: -2.875rem;
+    height: 2.5rem;
+
+    align-items: stretch;
+    display: flex;
+    flex-direction: row;
+    gap: 0.5rem;
+    justify-content: flex-start;
+}
+
+.content-area > .button-container > .-object-button {
+    padding: 0.75rem 0.875rem;
+}
+
+.content-area > .box {
+    background-color: var(--color-white);
+    border: 0.0625rem solid var(--color-border);
+    padding: 2rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.05);
+
+    align-items: stretch;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    justify-content: flex-start;
+}
+
+.content-area > .box > .title {
+    font-size: 1.375rem;
+    font-weight: 600;
+    padding-bottom: 1rem;
+    border-bottom: 0.0625rem solid var(--color-border);
+    color: var(--color-header);
+}
+
+.content-area > .box > .log-count-wrapper {
+    align-items: stretch;
+    display: flex;
+    flex-direction: row;
+    gap: 0.75rem;
+    justify-content: flex-start;
+}
+
+.content-area > .box > .log-count-wrapper > .log-count {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    justify-content: flex-start;
+
+    flex-grow: 1;
+
+    height: 4rem;
+    margin-top: 0.25rem;
+}
+
+.content-area > .box > .log-count-wrapper > .log-count > .type {
+    font-size: 1.0625rem;
+    font-weight: 600;
+
+    white-space: nowrap;
+}
+
+.content-area > .box > .log-count-wrapper > .log-count > .count {
+    font-size: 1.5625rem;
+    font-weight: 500;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 15rem;
+
+    color: #5e5e5e;
+}
+
+.content-area > .box > .log-count-wrapper > .line {
+    width: 0.125rem;
+    background-color: var(--color-border);
+}
+
+.content-area > .box > .no-data {
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    padding: 1.125rem;
+}
+
+.content-area > .box > .no-data > .guide-text {
+    font-size: 1.25rem;
+    font-weight: 500;
+}

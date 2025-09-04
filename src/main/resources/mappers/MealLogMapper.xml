@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.kgh.exercisemanagement.mappers.MealLogMapper">
+    <insert id="insert">
+        INSERT INTO `ex_management`.`meal_logs` (`id`, `meal_at`, `meal_type`, `meal_input`, `created_at`,
+                                                 `modified_at`, `kcal`)
+        VALUES (#{meal.id}, #{meal.mealAt}, #{meal.mealType}, #{meal.mealInput}, #{meal.createdAt}, #{meal.modifiedAt},
+                #{meal.kcal})
+    </insert>
+
+    <delete id="deleteByAtAndType">
+        DELETE
+        FROM `ex_management`.`meal_logs`
+        WHERE `meal_at` = #{mealAt}
+          AND `meal_type` = #{mealType}
+            LIMIT 1
+    </delete>
+
+    <select id="selectAll" resultType="com.kgh.exercisemanagement.entities.MealLogEntity">
+        SELECT `id`          AS `id`,
+        `meal_at`     AS `mealAt`,
+        `meal_type`   AS `mealType`,
+        `meal_input`  AS `mealInput`,
+        `created_at`  AS `createdAt`,
+        `modified_at` AS `modifiedAt`,
+        `kcal`        AS `kcal`
+        FROM `ex_management`.`meal_logs`
+        WHERE `id` = #{id}
+        <if test="mealAt != null">
+            AND `meal_at` = #{mealAt}
+        </if>
+        <if test="mealType != null and mealType != '-1'">
+            AND `meal_type` = #{mealType}
+        </if>
+    </select>
+
+    <update id="update">
+        UPDATE `ex_management`.`meal_logs`
+        SET `meal_input`  = #{meal.mealInput},
+            `modified_at` = #{meal.modifiedAt},
+            `kcal`        = #{meal.kcal}
+        WHERE `id` = #{meal.id}
+          AND `meal_at` = #{meal.mealAt}
+          AND `meal_type` = #{meal.mealType}
+        LIMIT 1
+    </update>
+
+    <select id="selectMealCountIdAndAtAndType" resultType="java.lang.Integer">
+        SELECT COUNT(0)
+        FROM `ex_management`.`meal_logs`
+        WHERE `id` = #{id}
+          AND `meal_at` = #{mealAt}
+          AND `meal_type` = #{mealType};
+    </select>
+
+    <select id="selectRecentMeal" resultType="com.kgh.exercisemanagement.entities.MealLogEntity">
+        SELECT `id`          AS `id`,
+               `meal_at`     AS `mealAt`,
+               `meal_type`   AS `mealType`,
+               `meal_input`  AS `mealInput`,
+               `created_at`  AS `createdAt`,
+               `modified_at` AS `modifiedAt`,
+               `kcal`        AS `kcal`
+        FROM `ex_management`.`meal_logs`
+        WHERE `id` = #{id}
+        ORDER BY `created_at` DESC
+        LIMIT 1;
+    </select>
+</mapper>

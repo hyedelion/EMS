@@ -1,0 +1,40 @@
+:root {
+    --color-bg: #fafcfe;
+    --color-header: #176b87;
+    --color-border: #e0e2e4;
+    --color-active: #86b6f6;
+    --color-hover: #b4d4ff;
+    --color-text: #333333;
+    --color-white: #ffffff;
+    --color-light: #f0f2f4;
+}
+
+#sidebar {
+    min-width: 14rem;
+    min-height: calc(100vh - 4rem);
+    background-color: var(--color-white);
+    border-right: 1px solid var(--color-border);
+    padding: 2rem 1rem;
+}
+
+#sidebar > .sidebar-nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#sidebar > .sidebar-nav a {
+    display: block;
+    padding: 0.75rem 1rem;
+    color: var(--color-text);
+    text-decoration: none;
+    border-left: 0.25rem solid transparent;
+    transition: all 0.2s ease;
+    border-radius: 0.25rem;
+}
+
+#sidebar > .sidebar-nav a.active,
+#sidebar > .sidebar-nav a:hover {
+    background-color: var(--color-hover);
+    border-left: 0.25rem solid var(--color-active);
+}
